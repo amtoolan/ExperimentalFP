@@ -26,8 +26,11 @@ ROOMS = [
     dict(
         name='lab',
         display_name="Experimental Economics Lab",
-        # one label per lab computer (Station01 ... Station20)
-        participant_label_file='_rooms/lab.txt',
+        # No participant_label_file: any computer can join, with or without a label in the URL.
+        # If the lab script adds ?participant_label=<computer name>, oTree still records it.
+        # To restrict the room to known computers again, uncomment the line below and put the
+        # lab's computer names in _rooms/lab.txt (one per line).
+        # participant_label_file='_rooms/lab.txt',
     ),
 ]
 
