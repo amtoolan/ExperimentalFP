@@ -1,0 +1,31 @@
+{{ block title }}
+    Charity selection
+{{ endblock }}
+{{ block content }}
+
+    {# Wording from C&G's CHARITY SELECTION SHEET and general instructions (Appendix A) #}
+    <p>
+        For this study, each of you will be paired with a charity of your choice. Following is a list of
+        {{ num_charities }} possible charities. Please select the ONE charity you wish to be paired with.
+        <strong>YOU MUST SELECT ONE AND ONLY ONE CHARITY.</strong>
+    </p>
+    <p>
+        The charity you select will be your charity in rounds 1 and 2.
+    </p>
+
+    {{ for c in charities }}
+        <label class="card mb-3 d-block" style="cursor: pointer;">
+            <div class="card-body d-flex align-items-start">
+                <input type="radio" class="form-check-input me-3 mt-1" name="chosen_charity" value="{{ c.k }}" required>
+                <div>
+                    <h5 class="card-title mb-1">{{ c.name }}</h5>
+                    <p class="card-text mb-0">{{ c.description }}</p>
+                </div>
+            </div>
+        </label>
+    {{ endfor }}
+    {{ formfield_errors 'chosen_charity' }}
+
+    {{ next_button }}
+
+{{ endblock }}

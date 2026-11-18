@@ -1,0 +1,48 @@
+{{ block title }}
+    Your decision
+{{ endblock }}
+{{ block content }}
+
+    <p>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#instructionsModal">
+            Show instructions
+        </button>
+    </p>
+
+    {# C&G's decision form: "Of your $10.00, how much do you wish to keep for yourself, and how much do you #}
+    {# wish to pass to your charity of choice?  Keep for Self / Pass to Charity / Total: $10.00" #}
+    <p>Your selected charity: <strong>{{ charity.name }}</strong></p>
+    <p>
+        Of your <strong>{{ endowment }}</strong>, how much do you wish to keep for yourself, and how much do you wish
+        to pass to your charity of choice?
+    </p>
+
+    {{ formfield 'kept' }}
+    {{ formfield 'passed' }}
+    <p>Total: <strong id="total">$0.00</strong> (must equal {{ endowment }})</p>
+
+    {{ next_button }}
+
+    {{ include 'baseline/_modal.html' }}
+
+{{ endblock }}
+
+{{ block scripts }}
+<script>
+    // count each time the instructions pop-up is opened (saved as instructions_views)
+    document.getElementById('instructionsModal').addEventListener('show.bs.modal', function () {
+        liveSend('instructions_opened');
+    });
+    // running total of the two boxes (C&G's form shows "Total: $10.00")
+    (function () {
+        var inputs = [document.querySelector('input[name="kept"]'), document.querySelector('input[name="passed"]')];
+        function update() {
+            var total = 0;
+            inputs.forEach(function (i) { var v = parseFloat(i.value); if (!isNaN(v)) total += v; });
+            document.getElementById('total').textContent = '$' + total.toFixed(2);
+        }
+        inputs.forEach(function (i) { i.addEventListener('input', update); });
+        update();
+    })();
+</script>
+{{ endblock }}

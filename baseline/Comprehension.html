@@ -1,0 +1,34 @@
+{{ block title }}
+    Short quiz
+{{ endblock }}
+{{ block content }}
+
+    <p>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#instructionsModal">
+            Show instructions
+        </button>
+    </p>
+
+    {# C&G Appendix A, word for word apart from the amounts' format #}
+    <p>
+        Before making your allocation decision, please complete the following short quiz.
+    </p>
+    <p>
+        Of her {{ endowment }}, Sarah passes {{ quiz_passed }} to her designated charity.
+    </p>
+
+    {{ formfields }}
+    {{ next_button }}
+
+    {{ include 'baseline/_modal.html' }}
+
+{{ endblock }}
+
+{{ block scripts }}
+<script>
+    // count each time the instructions pop-up is opened (saved as quiz_instructions_views)
+    document.getElementById('instructionsModal').addEventListener('show.bs.modal', function () {
+        liveSend('instructions_opened');
+    });
+</script>
+{{ endblock }}

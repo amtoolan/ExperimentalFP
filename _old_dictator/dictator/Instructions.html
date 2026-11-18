@@ -1,0 +1,16 @@
+{{ block title }}
+    Instructions: Round {{ round_number }}
+{{ endblock }}
+{{ block content }}
+
+    {{ if round_number == 2 }}
+        <p>
+            Round 1 is now over. Remember that one of the two rounds will be randomly selected
+            to count at the end of the experiment, so you should treat this round as if it is the one that counts.
+        </p>
+    {{ endif }}
+    {{ include 'dictator/instructions_text.html' }}
+
+    {{ next_button }}
+
+{{ endblock }}

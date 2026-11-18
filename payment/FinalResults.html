@@ -1,0 +1,87 @@
+{{ block title }}
+    End of the experiment
+{{ endblock }}
+{{ block styles }}
+<style>
+    /* Distinct background so the experimenter can spot finished subjects from the control room.
+       Change this one value to try a different colour. */
+    :root { --final-bg: #b8e6b0; }
+    body { background-color: var(--final-bg); }
+
+    .reveal-box {
+        border: 2px dashed #555;
+        border-radius: 6px;
+        background-color: #ffffff;
+        display: inline-block;
+        padding: 0.4em 1em;
+        margin-bottom: 1em;
+        text-align: center;
+        cursor: pointer;
+        font-weight: bold;
+        user-select: none;
+    }
+    .reveal-box:hover { background-color: #f2f2f2; }
+    #payment-details { display: none; }
+</style>
+{{ endblock }}
+{{ block content }}
+
+    <p>
+        The computer has randomly selected <strong>round {{ player.paying_round }}</strong> to count.
+    </p>
+    <p>Please remain seated until the experimenter calls you for payment.</p>
+
+    <div id="reveal-box" class="reveal-box" role="button" tabindex="0" aria-expanded="false" aria-controls="payment-details">
+        Click here to see your total payment amount
+    </div>
+
+    <div id="payment-details">
+        {{ if player.paying_task == 'crowdout' }}
+            <p>
+                In round {{ player.paying_round }}, you kept <strong>{{ player.crowdout_earnings }}</strong> and passed
+                <strong>{{ player.donation_made }}</strong> to your selected charity, {{ player.chosen_charity_name }}.
+                {{ player.chosen_charity_name }} will receive {{ endowment }} in total:
+                {{ player.donation_made }} from you and {{ player.experimenter_donation }} from the proctor.
+            </p>
+        {{ elif player.paying_task == 'standard' }}
+            <p>
+                In round {{ player.paying_round }}, you kept <strong>{{ player.standard_earnings }}</strong> and passed
+                <strong>{{ player.donation_made }}</strong> to your selected charity, {{ player.chosen_charity_name }}.
+                {{ player.donation_made }} will be donated to {{ player.chosen_charity_name }} on your behalf.
+            </p>
+        {{ else }}
+            <p>
+                In round {{ player.paying_round }}, the computer randomly selected your decision for
+                <strong>{{ player.selected_charity_name }}</strong> to count.
+                <strong>{{ player.donation_made }}</strong> will be donated to {{ player.selected_charity_name }}
+                on your behalf, and you keep <strong>{{ player.charity_earnings }}</strong>.
+                Your decisions for the other nonprofits will not be carried out.
+            </p>
+        {{ endif }}
+
+        <p>Your decisions in the other rounds will not be carried out.</p>
+        <p>Your total payment today is <strong>{{ total_payment }}</strong>.</p>
+    </div>
+
+{{ endblock }}
+{{ block scripts }}
+<script>
+    (function () {
+        var box = document.getElementById('reveal-box');
+        var details = document.getElementById('payment-details');
+        var shown = false;
+        function toggle() {
+            shown = !shown;
+            details.style.display = shown ? 'block' : 'none';
+            box.textContent = shown
+                ? 'Click here to hide your total payment amount'
+                : 'Click here to see your total payment amount';
+            box.setAttribute('aria-expanded', shown ? 'true' : 'false');
+        }
+        box.addEventListener('click', toggle);
+        box.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+    })();
+</script>
+{{ endblock }}

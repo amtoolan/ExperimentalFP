@@ -1,0 +1,46 @@
+{{ block title }}
+    Your proposal
+{{ endblock }}
+{{ block content }}
+
+    <p>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#instructionsModal">
+            Show instructions
+        </button>
+    </p>
+
+    <p>
+        A sum of <strong>{{ endowment }}</strong> is to be divided. Make your proposal as if you are person A:
+        enter the amount that person B is to receive. Person A receives {{ endowment }} minus this amount.
+    </p>
+
+    {{ formfields }}
+    {{ next_button }}
+
+    <div class="modal fade" id="instructionsModal" tabindex="-1" aria-labelledby="instructionsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="instructionsModalLabel">Instructions: Round {{ round_number }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    {{ include 'dictator/instructions_text.html' }}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{{ endblock }}
+
+{{ block scripts }}
+<script>
+    // count each time the instructions pop-up is opened (saved as instructions_views)
+    document.getElementById('instructionsModal').addEventListener('show.bs.modal', function () {
+        liveSend('instructions_opened');
+    });
+</script>
+{{ endblock }}

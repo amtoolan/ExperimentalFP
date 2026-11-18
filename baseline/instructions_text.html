@@ -1,0 +1,50 @@
+{# Rules for rounds 1-2. Shown on the Instructions page and in the pop-up on the Decision page. #}
+{# 'crowdout' = Crumpler & Grossman (2008), Appendix A wording, incl. "proctor". Added: the charity box, the decision-screen wording of C&G's "Indicate in the spaces" sentence, and the pay-one-round sentence. #}
+{# 'standard' = the same text with the proctor's contribution removed. #}
+{# Needs: player.task, endowment, charity, example_passed, example_kept. #}
+<p>Your selected charity:</p>
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">{{ charity.name }}</h5>
+        <p class="card-text">{{ charity.description }}</p>
+    </div>
+</div>
+
+{{ if player.task == 'crowdout' }}
+    <p>The charity you selected will receive {{ endowment }} from the proctor.</p>
+{{ endif }}
+<p>
+    You have <strong>{{ endowment }}</strong> to be divided between yourself and your designated charity. You must
+    decide how much of the <strong>{{ endowment }}</strong> to keep for yourself and how much to pass to your
+    selected charity. You may elect to keep it all for yourself and give nothing to the charity, keep nothing for
+    yourself and pass it all to the charity, or keep some for yourself and pass the remainder to the charity.
+</p>
+{{ if player.task == 'crowdout' }}
+    <p>
+        Please note: the amount contributed by the proctor to your selected charity will be <strong>reduced</strong>
+        by however much you give to your selected charity. Your selected charity will receive
+        <strong>neither more nor less</strong> than {{ endowment }}.
+    </p>
+    <p>
+        <em>Example:</em> You elect to keep {{ example_kept }} for yourself and pass {{ example_passed }} to your
+        charity of choice. You will earn {{ example_kept }}. Your selected charity will receive {{ endowment }}:
+        {{ example_kept }} from the proctor (= the original {{ endowment }} less {{ example_passed }} in
+        response to your donation) + {{ example_passed }} from you.
+    </p>
+{{ else }}
+    <p>
+        <em>Example:</em> You elect to keep {{ example_kept }} for yourself and pass {{ example_passed }} to your
+        charity of choice. You will earn {{ example_kept }}. Your selected charity will receive
+        {{ example_passed }} from you.
+    </p>
+{{ endif }}
+<p>
+    On the decision screen, indicate how much of the <strong>{{ endowment }}</strong> you elect to keep for yourself
+    and how much you elect to pass to the charity. <em>NOTE: the amount you elect to keep for yourself, plus the
+    amount you elect to pass to the charity must sum to {{ endowment }}.</em>
+</p>
+<p>
+    If this round is selected to count, you will be paid the amount you keep, and the amount you pass will be
+    donated to your selected charity{{ if player.task == 'crowdout' }}, together with the proctor's
+    contribution{{ endif }}.
+</p>

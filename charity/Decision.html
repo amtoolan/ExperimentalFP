@@ -1,0 +1,59 @@
+{{ block title }}
+    Your donations
+{{ endblock }}
+{{ block content }}
+
+    <p>
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#instructionsModal">
+            Show instructions
+        </button>
+    </p>
+
+    <p>
+        Your endowment is <strong>{{ endowment }}</strong>. For each nonprofit, enter how much you want to donate,
+        from {{ 0|cu }} up to {{ endowment }} (enter {{ 0|cu }} for any nonprofit you do not want to donate to).
+        Each decision is separate: one of the nonprofits will be randomly selected, and only your donation to that
+        nonprofit will count. You keep {{ endowment }} minus that donation.
+    </p>
+
+    {{ for charity in charities }}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ charity.name }}</h5>
+                {{ if charity.blurb }}
+                    <p class="card-text">{{ charity.blurb }}</p>
+                {{ endif }}
+                {{ formfield charity.field label="Amount to donate" }}
+            </div>
+        </div>
+    {{ endfor }}
+
+    {{ next_button }}
+
+    <div class="modal fade" id="instructionsModal" tabindex="-1" aria-labelledby="instructionsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="instructionsModalLabel">Instructions: Round {{ round_number }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    {{ include 'charity/instructions_text.html' }}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{{ endblock }}
+
+{{ block scripts }}
+<script>
+    // count each time the instructions pop-up is opened (saved as instructions_views)
+    document.getElementById('instructionsModal').addEventListener('show.bs.modal', function () {
+        liveSend('instructions_opened');
+    });
+</script>
+{{ endblock }}

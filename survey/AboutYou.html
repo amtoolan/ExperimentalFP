@@ -1,0 +1,81 @@
+{{ block title }}
+    A few questions about you
+{{ endblock }}
+{{ block content }}
+
+    <p>
+        Your answers are anonymous and are used only for research. They do not affect your payment.
+    </p>
+
+    {{ formfield 'age' }}
+    {{ formfield 'gender' }}
+    {{ formfield 'race' }}
+    {{ formfield 'ethnicity' }}
+    {{ formfield 'year_in_school' }}
+
+    {# type-to-filter drop-downs: the inputs get list="..." from the script below #}
+    {{ formfield 'major' }}
+    <datalist id="major-options">
+        {{ for option in major_options }}
+            <option value="{{ option }}">
+        {{ endfor }}
+    </datalist>
+    <div id="major-other-box" class="ms-4">
+        {{ formfield 'major_other' }}
+    </div>
+
+    {{ formfield 'country_of_origin' }}
+    <datalist id="country-options">
+        {{ for option in country_options }}
+            <option value="{{ option }}">
+        {{ endfor }}
+    </datalist>
+    <div id="country-other-box" class="ms-4">
+        {{ formfield 'country_other' }}
+    </div>
+    <div id="state-box">
+        {{ formfield 'state_of_origin' }}
+        <datalist id="state-options">
+            {{ for option in state_options }}
+                <option value="{{ option }}">
+            {{ endfor }}
+        </datalist>
+    </div>
+
+    {{ next_button }}
+
+{{ endblock }}
+
+{{ block scripts }}
+<script>
+    (function () {
+        // turn a text box into a type-to-filter drop-down
+        function filterList(name, listId) {
+            var input = document.querySelector('input[name="' + name + '"]');
+            input.setAttribute('list', listId);
+            input.setAttribute('autocomplete', 'off');
+            input.setAttribute('placeholder', 'Start typing, then choose from the list');
+            return input;
+        }
+        function is(input, value) {
+            return input.value.trim().toLowerCase() === value.toLowerCase();
+        }
+        var major = filterList('major', 'major-options');
+        var country = filterList('country_of_origin', 'country-options');
+        filterList('state_of_origin', 'state-options');
+        var majorOther = document.getElementById('major-other-box');
+        var countryOther = document.getElementById('country-other-box');
+        var stateBox = document.getElementById('state-box');
+        // show the optional "type your ..." boxes only when 'Other' is chosen, and the state
+        // question only when the country is the United States
+        function update() {
+            majorOther.style.display = is(major, '{{ other_option }}') ? '' : 'none';
+            countryOther.style.display = is(country, '{{ other_option }}') ? '' : 'none';
+            stateBox.style.display = is(country, '{{ united_states }}') ? '' : 'none';
+        }
+        major.addEventListener('input', update);
+        country.addEventListener('input', update);
+        update();  // also correct after the page is redisplayed with an error
+    })();
+</script>
+{{ endblock }}

@@ -1,0 +1,47 @@
+{{ block title }}
+    Giving and beliefs
+{{ endblock }}
+{{ block content }}
+
+    {{ formfield 'donated_past_year' }}
+    {{ formfield 'volunteered_past_year' }}
+    {{ formfield 'worked_at_nonprofit' }}
+
+    <hr>
+    <p>
+        Do you, or does someone close to you, have a personal connection to the cause each of these
+        organizations works on?
+    </p>
+    {{ for row in connections }}
+        {{ formfield row.0 label=row.1 }}
+        {# optional explanation, shown only when 'Yes' is selected (see script below) #}
+        <div class="connection-explain ms-4" data-answer-field="{{ row.0 }}">
+            {{ formfield row.2 }}
+        </div>
+    {{ endfor }}
+
+    <hr>
+    {{ formfield 'religiosity' }}
+    {{ formfield 'political_ideology' }}
+    {{ formfield 'trust_charities' }}
+    {{ formfield 'perceived_impact' }}
+
+    {{ next_button }}
+
+{{ endblock }}
+
+{{ block scripts }}
+<script>
+    // show each "Please explain (optional)" box only while 'Yes' is selected for that nonprofit
+    document.querySelectorAll('.connection-explain').forEach(function (box) {
+        var name = box.dataset.answerField;
+        var radios = document.querySelectorAll('input[name="' + name + '"]');
+        function update() {
+            var yes = document.querySelector('input[name="' + name + '"][value="Yes"]');
+            box.style.display = (yes && yes.checked) ? '' : 'none';
+        }
+        radios.forEach(function (r) { r.addEventListener('change', update); });
+        update();  // also correct after the page is redisplayed with an error
+    });
+</script>
+{{ endblock }}
