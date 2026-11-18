@@ -10,8 +10,13 @@ Each participant is randomly assigned to one of four
 treatments (balanced across the session):
   - neutral:    factual description of each charity's programs
   - statistics: program spending and counts of people/units served
-  - positive:   hopeful statement (fixed words: joy, strength, hope)
-  - negative:   sad statement (fixed words: alone, lonely, forgotten)
+  - positive:   hopeful statement, ONE word per charity from (joy, strength, hope)
+  - negative:   sad statement, ONE word per charity from (alone, lonely, forgotten)
+  Each word is used for exactly two charities: one 'public good' and one 'specific people'
+  charity, from different industries (see positive_word / negative_word in C.CHARITIES).
+  Sentence structure also rotates: three frames per emotional arm (A, B, C), each used for two
+  charities, paired differently from the words so no frame-word combination repeats
+  (positive_frame / negative_frame; frames are listed in log.md, Entries 100-101).
 Every charity is described by two sentences: Sentence 1 varies by treatment, and
 Sentence 2 (the mission) is identical in every treatment. The texts come from
 Final Presentation/examples.docx (draft, Nov 8 2026; fixed-skeleton method in log.md,
@@ -39,7 +44,9 @@ class C(BaseConstants):
     # in a random order per participant; only Sentence 1 differs. donation_k always refers
     # to the k-th charity in THIS list, whatever order it was shown in. Each charity has one Sentence 1 per
     # treatment (keys match TREATMENTS) and a 'mission' (Sentence 2, same in every
-    # treatment). 'industry' and 'beneficiary' are for analysis only and are not shown.
+    # treatment). 'industry', 'beneficiary', 'positive_word', 'negative_word',
+    # 'positive_frame' and 'negative_frame' are for analysis
+    # only and are not shown.
     # Up to MAX_CHARITIES are supported.
     # Human services nonprofits (Make the Road States, Cradles to Crayons) are left out on purpose:
     # 3 industries x (public good, specific people) = 6 nonprofits.
@@ -48,15 +55,18 @@ class C(BaseConstants):
             name="Omaha Discovery Trust",
             industry="Education",
             beneficiary="public good",
+            positive_word="joy",
+            positive_frame="A",
+            negative_word="lonely",
+            negative_frame="A",
             neutral="Omaha Discovery Trust operates interactive exhibits and programs on science, art, "
                     "and human perception for people of all ages.",
             statistics="In its first year, Omaha Discovery Trust spent $8.2 million to provide more than 125 "
                        "interactive exhibits for 260,000 visitors, including 8,400 field trip students.",
             positive="Omaha Discovery Trust believes people of all ages can discover how the world works, and "
-                     "that a community space to explore science, art, and human perception brings them joy, "
-                     "strength, and hope.",
-            negative="Omaha Discovery Trust knows that too many people of all ages wonder about the world alone, "
-                     "lonely and forgotten without a community space to explore science, art, and human perception.",
+                     "that a community space to explore science, art, and human perception brings them joy.",
+            negative="Omaha Discovery Trust knows that many people of all ages feel lonely wondering about the "
+                     "world without a community space to explore science, art, and human perception.",
             mission="Its mission is to provide a community space to explore science, art, and human perception "
                     "for people of all ages.",
         ),
@@ -64,15 +74,18 @@ class C(BaseConstants):
             name="Thrive Scholars",
             industry="Education",
             beneficiary="specific people",
+            positive_word="hope",
+            positive_frame="B",
+            negative_word="forgotten",
+            negative_frame="C",
             neutral="Thrive Scholars operates a summer academy and college and career support for students from "
                     "under-resourced communities.",
             statistics="In 2024, Thrive Scholars spent $14.7 million to provide a summer academy and college and "
                        "career coaching for 1,448 students from under-resourced communities.",
-            positive="Thrive Scholars believes students from under-resourced communities can thrive at college and "
-                     "in their careers, and that support to enroll in college and graduate career-ready brings them "
-                     "joy, strength, and hope.",
-            negative="Thrive Scholars knows that too many students from under-resourced communities navigate college "
-                     "alone, lonely and forgotten without support to enroll in college and graduate career-ready.",
+            positive="With support from Thrive Scholars to enroll in college and graduate career-ready, students "
+                     "from under-resourced communities can succeed at college and in their careers and find hope.",
+            negative="For many students from under-resourced communities, navigating college without support means "
+                     "feeling forgotten, and Thrive Scholars sees it every day.",
             mission="Its mission is to provide support to enroll in college and graduate career-ready for students "
                     "from under-resourced communities.",
         ),
@@ -80,16 +93,18 @@ class C(BaseConstants):
             name="Institute of Contemporary Art",
             industry="Arts, culture & humanities",
             beneficiary="public good",
+            positive_word="strength",
+            positive_frame="B",
+            negative_word="forgotten",
+            negative_frame="B",
             neutral="The Institute of Contemporary Art operates contemporary art exhibitions and public programs for "
                     "people in its community.",
             statistics="In fiscal year 2024, the Institute of Contemporary Art spent $16.2 million to provide 12 "
                        "exhibitions and public programs for 203,780 gallery visitors and 15,721 program attendees.",
-            positive="The Institute of Contemporary Art believes people in its community can find reflection, "
-                     "inspiration, and imagination in art, and that public access to contemporary art, artists, and "
-                     "the creative process brings them joy, strength, and hope.",
-            negative="The Institute of Contemporary Art knows that too many people in its community search for "
-                     "reflection and imagination alone, lonely and forgotten without public access to contemporary "
-                     "art, artists, and the creative process.",
+            positive="With exhibitions and public programs from the Institute of Contemporary Art, people in its "
+                     "community can reflect and imagine through art and find strength.",
+            negative="Without the Institute of Contemporary Art's exhibitions and public programs, too many people in "
+                     "its community feel forgotten in their search for reflection and imagination.",
             mission="Its mission is to provide public access to contemporary art, artists, and the creative process "
                     "for people in its community.",
         ),
@@ -97,48 +112,56 @@ class C(BaseConstants):
             name="All Stars Project",
             industry="Arts, culture & humanities",
             beneficiary="specific people",
-            neutral="All Stars Project operates performance-based development programs, workshops, and internships "
+            positive_word="joy",
+            positive_frame="C",
+            negative_word="alone",
+            negative_frame="A",
+            neutral="All Stars Project operates performance-based development programs, workshops, and "
+                    "internships for youth from poor and underserved communities.",
+            statistics="In 2024, All Stars Project spent $9.6 million on performance-based programs that "
+                       "involve more than 10,000 young people each year, and it placed 240 interns.",
+            positive="All Stars Project sees youth from poor and underserved communities grow through "
+                     "performance every day, and its programs with adult partners bring them joy.",
+            negative="All Stars Project knows that many youth from poor and underserved communities plan their "
+                     "futures alone, without performance and development programs with adult partners.",
+            mission="Its mission is to provide performance and development programs with adult partners "
                     "for youth from poor and underserved communities.",
-            statistics="In 2024, All Stars Project spent $9.6 million on performance-based programs that involve more "
-                       "than 10,000 young people each year, and it placed 240 interns.",
-            positive="All Stars Project believes youth from poor and underserved communities can grow and develop "
-                     "through performance, and that performance and development programs with adult partners bring "
-                     "them joy, strength, and hope.",
-            negative="All Stars Project knows that too many youth from poor and underserved communities plan their "
-                     "futures alone, lonely and forgotten without performance and development programs with adult "
-                     "partners.",
-            mission="Its mission is to provide performance and development programs with adult partners for youth "
-                    "from poor and underserved communities.",
         ),
         dict(
             name="City Parks Foundation",
             industry="Recreation & sports",
             beneficiary="public good",
+            positive_word="hope",
+            positive_frame="C",
+            negative_word="alone",
+            negative_frame="C",
             neutral="City Parks Foundation operates sports, arts, community building, and education programs in "
                     "public parks for city residents.",
             statistics="In 2023, City Parks Foundation spent $19.6 million on programs in more than 400 parks, "
                        "recreation centers, and public schools that reach 300,000 city residents each year.",
-            positive="City Parks Foundation believes city residents can build thriving communities around their "
-                     "parks, and that programs that make parks centers of community life bring them joy, strength, "
-                     "and hope.",
-            negative="City Parks Foundation knows that too many city residents spend their free time alone, lonely "
-                     "and forgotten without programs that make parks centers of community life.",
+            positive="City Parks Foundation sees city residents build thriving communities around their parks every "
+                     "day, and its programs that make parks centers of community life bring them hope.",
+            negative="For many city residents, free time without programs that make parks centers of community life "
+                     "means feeling alone, and City Parks Foundation sees it every day.",
             mission="Its mission is to provide programs that make parks centers of community life for city residents.",
         ),
         dict(
             name="Special Olympics Florida",
             industry="Recreation & sports",
             beneficiary="specific people",
+            positive_word="strength",
+            positive_frame="A",
+            negative_word="lonely",
+            negative_frame="B",
             neutral="Special Olympics Florida operates year-round sports training and competition, health services, "
                     "and leadership programs for children and adults with intellectual disabilities.",
             statistics="In 2023, Special Olympics Florida spent $15.9 million to provide 213 local competitions in 26 "
                        "sports for 69,453 children and adults with intellectual disabilities.",
             positive="Special Olympics Florida believes children and adults with intellectual disabilities can build "
                      "physical fitness and leadership skills, and that year-round sports training and competition at "
-                     "no cost brings them joy, strength, and hope.",
-            negative="Special Olympics Florida knows that too many children and adults with intellectual disabilities "
-                     "sit on the sidelines alone, lonely and forgotten without year-round sports training and "
-                     "competition at no cost.",
+                     "no cost brings them strength.",
+            negative="Without Special Olympics Florida's year-round sports training and competition, too many children "
+                     "and adults with intellectual disabilities feel lonely on the sidelines.",
             mission="Its mission is to provide year-round sports training and competition at no cost for children and "
                     "adults with intellectual disabilities.",
         ),
