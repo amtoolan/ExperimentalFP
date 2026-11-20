@@ -1,5 +1,6 @@
+{{ extends "global/Page.html" }}
 {{ block title }}
-    Round {{ round_number }} results
+    Part {{ round_number }} results
 {{ endblock }}
 {{ block content }}
 
@@ -12,13 +13,13 @@
     </table>
 
     <p>
-        If round {{ round_number }} is selected to count, one of these nonprofits will be randomly selected.
+        If Part {{ round_number }} is selected to count, one of these nonprofits will be randomly selected.
         Only that donation will be made, and you will be paid what you would keep for that nonprofit.
         You will find out which nonprofit was selected at the end of the experiment.
     </p>
     <p>
         To change any of your donations, click <strong>Back</strong>. When you click <strong>Next</strong>,
-        your choices for this round are final.
+        your choices for this part are final.
     </p>
 
     {{ back_button }}

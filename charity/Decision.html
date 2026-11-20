@@ -1,3 +1,4 @@
+{{ extends "global/Page.html" }}
 {{ block title }}
     Your donations
 {{ endblock }}
@@ -10,7 +11,7 @@
     </p>
 
     <p>
-        Your endowment is <strong>{{ endowment }}</strong>. For each nonprofit, enter how much you want to donate,
+        You have <strong>{{ endowment }}</strong>. For each nonprofit, enter how much you want to donate,
         from {{ 0|cu }} up to {{ endowment }} (enter {{ 0|cu }} for any nonprofit you do not want to donate to).
         Each decision is separate: one of the nonprofits will be randomly selected, and only your donation to that
         nonprofit will count. You keep {{ endowment }} minus that donation.
@@ -34,7 +35,7 @@
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="instructionsModalLabel">Instructions: Round {{ round_number }}</h5>
+                    <h5 class="modal-title" id="instructionsModalLabel">Instructions: Part {{ round_number }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">

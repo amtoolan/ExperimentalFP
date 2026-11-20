@@ -1,3 +1,4 @@
+{{ extends "global/Page.html" }}
 {{ block title }}
     End of the experiment
 {{ endblock }}
@@ -27,7 +28,7 @@
 {{ block content }}
 
     <p>
-        The computer has randomly selected <strong>round {{ player.paying_round }}</strong> to count.
+        The computer has randomly selected <strong>Part {{ player.paying_round }}</strong> to count.
     </p>
     <p>Please remain seated until the experimenter calls you for payment.</p>
 
@@ -38,20 +39,20 @@
     <div id="payment-details">
         {{ if player.paying_task == 'crowdout' }}
             <p>
-                In round {{ player.paying_round }}, you kept <strong>{{ player.crowdout_earnings }}</strong> and passed
+                In Part {{ player.paying_round }}, you kept <strong>{{ player.crowdout_earnings }}</strong> and passed
                 <strong>{{ player.donation_made }}</strong> to your selected charity, {{ player.chosen_charity_name }}.
                 {{ player.chosen_charity_name }} will receive {{ endowment }} in total:
                 {{ player.donation_made }} from you and {{ player.experimenter_donation }} from the proctor.
             </p>
         {{ elif player.paying_task == 'standard' }}
             <p>
-                In round {{ player.paying_round }}, you kept <strong>{{ player.standard_earnings }}</strong> and passed
+                In Part {{ player.paying_round }}, you kept <strong>{{ player.standard_earnings }}</strong> and passed
                 <strong>{{ player.donation_made }}</strong> to your selected charity, {{ player.chosen_charity_name }}.
                 {{ player.donation_made }} will be donated to {{ player.chosen_charity_name }} on your behalf.
             </p>
         {{ else }}
             <p>
-                In round {{ player.paying_round }}, the computer randomly selected your decision for
+                In Part {{ player.paying_round }}, the computer randomly selected your decision for
                 <strong>{{ player.selected_charity_name }}</strong> to count.
                 <strong>{{ player.donation_made }}</strong> will be donated to {{ player.selected_charity_name }}
                 on your behalf, and you keep <strong>{{ player.charity_earnings }}</strong>.
@@ -59,7 +60,7 @@
             </p>
         {{ endif }}
 
-        <p>Your decisions in the other rounds will not be carried out.</p>
+        <p>Your decisions in the other parts will not be carried out.</p>
         <p>Your total payment today is <strong>{{ total_payment }}</strong>.</p>
     </div>
 
