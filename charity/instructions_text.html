@@ -1,18 +1,18 @@
 {# Rules for the charity round. Shown on the Instructions page and in the pop-up on the Decision page. #}
 {# Needs: endowment, num_charities, round_number. #}
 <p>
-    In this round you receive an endowment of <strong>{{ endowment }}</strong>.
+    In this part you receive <strong>{{ endowment }}</strong>.
 </p>
 <p>
     You will see a list of {{ num_charities }} nonprofits. For <strong>each</strong> nonprofit,
-    you will decide how much of your {{ endowment }} endowment, if any, to donate to it.
+    you will decide how much of your {{ endowment }}, if any, to donate to it.
     You may choose any amount from {{ 0|cu }} up to {{ endowment }} for each nonprofit.
     Each decision is separate, so your donations do <strong>not</strong> need to add up to {{ endowment }} or less.
 </p>
 <p>
     <strong>Only one of your donations will count.</strong> At the end of the experiment, the computer
     will randomly select one of the {{ num_charities }} nonprofits, each with an equal chance.
-    If round {{ round_number }} is selected to count:
+    If Part {{ round_number }} is selected to count:
 </p>
 <ul>
     <li>The experimenters will donate the amount you chose for the selected nonprofit on your behalf.</li>

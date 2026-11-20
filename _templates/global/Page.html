@@ -1,0 +1,29 @@
+{{ extends "otree/Page.html" }}
+
+{# Shared base for every page in the experiment. Each page template starts with
+   {{ extends "global/Page.html" }} so the styles below apply everywhere. #}
+
+{{ block global_styles }}
+<style>
+    /* Hide the "Powered by oTree" footer: shrink it to a 1px line, pin it to the
+       very bottom of the screen and cover it with a box the colour of the page. */
+    .powered-by-otree {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        margin: 0;
+        font-size: 1px;
+        line-height: 1px;
+        opacity: 1;
+        pointer-events: none;   /* the link can't be clicked */
+        user-select: none;      /* or picked up by select-all */
+        z-index: 1000;
+    }
+    .powered-by-otree::after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background: var(--bs-body-bg, #fff);
+    }
+</style>
+{{ endblock }}
