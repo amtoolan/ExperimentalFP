@@ -7,6 +7,7 @@
     {{ formfield 'donated_past_year' }}
     {{ formfield 'volunteered_past_year' }}
     {{ formfield 'worked_at_nonprofit' }}
+    {{ formfield 'relative_at_nonprofit' }}
 
     <hr>
     <p>
@@ -24,8 +25,25 @@
     <hr>
     {{ formfield 'religiosity' }}
     {{ formfield 'political_ideology' }}
-    {{ formfield 'trust_charities' }}
-    {{ formfield 'perceived_impact' }}
+    {# 1-7 agreement scales: "Strongly disagree" left of 1, "Strongly agree" right of 7 #}
+    <div class="mb-3">
+        <label class="col-form-label" for="id_trust_charities">{{ form.trust_charities.label.text }}</label>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="me-2">Strongly disagree</span>
+            {{ form.trust_charities }}
+            <span>Strongly agree</span>
+        </div>
+        {{ formfield_errors 'trust_charities' }}
+    </div>
+    <div class="mb-3">
+        <label class="col-form-label" for="id_perceived_impact">{{ form.perceived_impact.label.text }}</label>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="me-2">Strongly disagree</span>
+            {{ form.perceived_impact }}
+            <span>Strongly agree</span>
+        </div>
+        {{ formfield_errors 'perceived_impact' }}
+    </div>
 
     {{ next_button }}
 

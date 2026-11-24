@@ -27,6 +27,7 @@ Asked after the decisions so the questions cannot prime giving. Sensitive items 
 
 PREFER_NOT = 'Prefer not to say'
 YES_NO = ['Yes', 'No']
+AGREE_SCALE = [[k, str(k)] for k in range(1, 8)]  # 1 = strongly disagree ... 7 = strongly agree
 
 
 class C(BaseConstants):
@@ -129,6 +130,10 @@ class Player(BasePlayer):
         label="Have you ever worked or interned at a nonprofit organization?",
         choices=YES_NO, widget=widgets.RadioSelectHorizontal,
     )
+    relative_at_nonprofit = models.StringField(
+        label="Do you have a close relative who works in the nonprofit sector?",
+        choices=YES_NO, widget=widgets.RadioSelectHorizontal,
+    )
     connection_1 = make_connection_field(1)
     connection_2 = make_connection_field(2)
     connection_3 = make_connection_field(3)
@@ -164,14 +169,14 @@ class Player(BasePlayer):
     )
     trust_charities = models.IntegerField(
         label="How much do you agree: \"Most charities use donations well.\"",
-        choices=[[1, '1 - Strongly disagree'], [2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6'],
-                 [7, '7 - Strongly agree']],
+        # the 'Strongly disagree' / 'Strongly agree' end labels are placed in GivingAndBeliefs.html
+        choices=AGREE_SCALE,
         widget=widgets.RadioSelectHorizontal,
+        doc="1 = strongly disagree, 7 = strongly agree",
     )
     perceived_impact = models.IntegerField(
         label="How much do you agree: \"One can make a difference by donating money.\"",
-        choices=[[1, '1 - Strongly disagree'], [2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6'],
-                 [7, '7 - Strongly agree']],
+        choices=AGREE_SCALE,
         widget=widgets.RadioSelectHorizontal,
         doc="1 = strongly disagree, 7 = strongly agree (adapted from Erlandsson et al. 2018; 'big' removed)",
     )
@@ -239,7 +244,7 @@ class GivingAndBeliefs(Page):
 
     @staticmethod
     def get_form_fields(player: Player):
-        return (['donated_past_year', 'volunteered_past_year', 'worked_at_nonprofit']
+        return (['donated_past_year', 'volunteered_past_year', 'worked_at_nonprofit', 'relative_at_nonprofit']
                 + connection_fields() + connection_explain_fields()
                 + ['religiosity', 'political_ideology', 'trust_charities', 'perceived_impact'])
 

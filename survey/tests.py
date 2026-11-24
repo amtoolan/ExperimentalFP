@@ -35,7 +35,7 @@ class PlayerBot(Bot):
         expect(self.player.major_other, '')
 
         answers = dict(
-            donated_past_year='Yes', volunteered_past_year='No', worked_at_nonprofit='No',
+            donated_past_year='Yes', volunteered_past_year='No', worked_at_nonprofit='No', relative_at_nonprofit='Yes',
             religiosity='Never', political_ideology=4, trust_charities=5, perceived_impact=6,
         )
         connections = {f: 'No' for f in connection_fields()}

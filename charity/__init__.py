@@ -59,8 +59,8 @@ class C(BaseConstants):
             positive_frame="A",
             negative_word="lonely",
             negative_frame="A",
-            neutral="Omaha Discovery Trust operates interactive exhibits and programs on science, art, "
-                    "and human perception for people of all ages.",
+            neutral="Omaha Discovery Trust operates an interactive museum with hands-on exhibits, field trips, "
+                    "and public programs for people of all ages.",
             statistics="In its first year, Omaha Discovery Trust spent $8.2 million to provide more than 125 "
                        "interactive exhibits for 260,000 visitors, including 8,400 field trip students.",
             positive="Omaha Discovery Trust believes people of all ages can discover how the world works, and "
@@ -116,14 +116,14 @@ class C(BaseConstants):
             positive_frame="C",
             negative_word="alone",
             negative_frame="A",
-            neutral="All Stars Project operates performance-based development programs, workshops, and "
+            neutral="All Stars Project operates theatrical performance-based development programs, workshops, and "
                     "internships for youth from poor and underserved communities.",
-            statistics="In 2024, All Stars Project spent $9.6 million on performance-based programs that "
+            statistics="In 2024, All Stars Project spent $9.6 million on theatrical performance-based programs that "
                        "involve more than 10,000 young people each year, and it placed 240 interns.",
             positive="All Stars Project sees youth from poor and underserved communities grow through "
-                     "performance every day, and its programs with adult partners bring them joy.",
+                     "theatrical performance every day, and its programs with adult partners bring them joy.",
             negative="All Stars Project knows that many youth from poor and underserved communities plan their "
-                     "futures alone, without performance and development programs with adult partners.",
+                     "futures alone, without theatrical performance and development programs with adult partners.",
             mission="Its mission is to provide performance and development programs with adult partners "
                     "for youth from poor and underserved communities.",
         ),
@@ -146,21 +146,21 @@ class C(BaseConstants):
             mission="Its mission is to provide programs that make parks centers of community life for city residents.",
         ),
         dict(
-            name="Special Olympics Florida",
+            name="Special Olympics",
             industry="Recreation & sports",
             beneficiary="specific people",
             positive_word="strength",
             positive_frame="A",
             negative_word="lonely",
             negative_frame="B",
-            neutral="Special Olympics Florida operates year-round sports training and competition, health services, "
+            neutral="Special Olympics operates year-round sports training and competition, health services, "
                     "and leadership programs for children and adults with intellectual disabilities.",
-            statistics="In 2023, Special Olympics Florida spent $15.9 million to provide 213 local competitions in 26 "
+            statistics="In 2023, Special Olympics spent $15.9 million to provide 213 local competitions in 26 "
                        "sports for 69,453 children and adults with intellectual disabilities.",
-            positive="Special Olympics Florida believes children and adults with intellectual disabilities can build "
+            positive="Special Olympics believes children and adults with intellectual disabilities can build "
                      "physical fitness and leadership skills, and that year-round sports training and competition at "
                      "no cost brings them strength.",
-            negative="Without Special Olympics Florida's year-round sports training and competition, too many children "
+            negative="Without Special Olympics' year-round sports training and competition, too many children "
                      "and adults with intellectual disabilities feel lonely on the sidelines.",
             mission="Its mission is to provide year-round sports training and competition at no cost for children and "
                     "adults with intellectual disabilities.",

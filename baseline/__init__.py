@@ -122,8 +122,8 @@ class Player(BasePlayer):
     earnings = models.CurrencyField(doc="What the participant earns if this round is selected for payment (= kept)")
 
     # --- quiz (both tasks; C&G Appendix A) ---
-    # the example ("Of her $10, Sarah passes $4 to her designated charity") is in Comprehension.html
-    quiz_charity_total = models.CurrencyField(label="How much will Sarah's designated charity receive in total?")
+    # the example ("Of her $10, Sarah passes $4 to her chosen charity") is in Comprehension.html
+    quiz_charity_total = models.CurrencyField(label="How much will Sarah's chosen charity receive in total?")
     quiz_sarah_earns = models.CurrencyField(label="How much will Sarah earn?")
     quiz_correct = models.BooleanField(doc="Both quiz answers correct on the first submission")
     quiz_errors = models.IntegerField(
